@@ -15,6 +15,7 @@ namespace Radarr.Api.V3.Config
         public string WhitelistedHardcodedSubs { get; set; }
         public bool RequireCaptions { get; set; }
         public string CaptionLanguage { get; set; }
+        public CaptionMatchMode CaptionMatchMode { get; set; }
         public string OpenSubtitlesApiKey { get; set; }
     }
 
@@ -34,6 +35,7 @@ namespace Radarr.Api.V3.Config
                 WhitelistedHardcodedSubs = model.WhitelistedHardcodedSubs,
                 RequireCaptions = model.RequireCaptions,
                 CaptionLanguage = model.CaptionLanguage,
+                CaptionMatchMode = model.CaptionMatchMode,
                 OpenSubtitlesApiKey = model.OpenSubtitlesApiKey,
             };
         }

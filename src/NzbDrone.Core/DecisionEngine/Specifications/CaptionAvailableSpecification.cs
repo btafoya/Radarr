@@ -32,16 +32,36 @@ namespace NzbDrone.Core.DecisionEngine.Specifications
                 return DownloadSpecDecision.Accept();
             }
 
-            var language = _configService.CaptionLanguage;
-            var result = _captions.HasCaptions(subject.Movie.TmdbId, language);
+            var language = string.IsNullOrWhiteSpace(_configService.CaptionLanguage) ? "en" : _configService.CaptionLanguage;
+            var names = _captions.GetCaptionNames(subject.Movie.TmdbId, language);
 
-            if (result == false)
+            // Unknown (lookup failed / no API key): fail open
+            if (names == null)
+            {
+                return DownloadSpecDecision.Accept();
+            }
+
+            if (names.Count == 0)
             {
                 _logger.Debug("No OpenSubtitles captions ({0}) for {1}", language, subject.Movie);
 
                 return DownloadSpecDecision.Reject(DownloadRejectionReason.NoCaptionsAvailable,
-                    "No captions ({0}) found in OpenSubtitles for this movie",
-                    string.IsNullOrWhiteSpace(language) ? "en" : language);
+                    "No captions ({0}) found in OpenSubtitles for this movie", language);
+            }
+
+            if (_configService.CaptionMatchMode == CaptionMatchMode.MovieLevel)
+            {
+                return DownloadSpecDecision.Accept();
+            }
+
+            var releaseTitle = CaptionNameNormalizer.Normalize(subject.Release?.Title);
+
+            if (!names.Contains(releaseTitle))
+            {
+                _logger.Debug("No OpenSubtitles caption matches release name '{0}'", subject.Release?.Title);
+
+                return DownloadSpecDecision.Reject(DownloadRejectionReason.NoCaptionNameMatch,
+                    "No caption in OpenSubtitles matches release name");
             }
 
             return DownloadSpecDecision.Accept();

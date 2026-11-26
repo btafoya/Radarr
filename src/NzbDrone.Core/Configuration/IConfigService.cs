@@ -63,6 +63,7 @@ namespace NzbDrone.Core.Configuration
 
         bool RequireCaptions { get; set; }
         string CaptionLanguage { get; set; }
+        CaptionMatchMode CaptionMatchMode { get; set; }
         string OpenSubtitlesApiKey { get; set; }
 
         string ListSyncLevel { get; set; }

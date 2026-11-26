@@ -9,5 +9,6 @@ export default interface IndexerOptions {
   allowHardcodedSubs: boolean;
   requireCaptions: boolean;
   captionLanguage: string;
+  captionMatchMode: string;
   openSubtitlesApiKey: string;
 }

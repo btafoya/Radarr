@@ -23,6 +23,21 @@ import {
 } from 'typings/Settings/SettingsState';
 import translate from 'Utilities/String/translate';
 
+const captionMatchModeOptions = [
+  {
+    key: 'rejectUnmatched',
+    get value() {
+      return translate('CaptionMatchRejectUnmatched');
+    },
+  },
+  {
+    key: 'movieLevel',
+    get value() {
+      return translate('CaptionMatchMovieLevel');
+    },
+  },
+];
+
 const SECTION = 'indexerOptions';
 
 interface IndexerOptionsProps {
@@ -223,6 +238,19 @@ function IndexerOptions({
               helpText={translate('CaptionLanguageHelpText')}
               onChange={handleInputChange}
               {...settings.captionLanguage}
+            />
+          </FormGroup>
+
+          <FormGroup advancedSettings={showAdvancedSettings} isAdvanced={true}>
+            <FormLabel>{translate('CaptionMatchMode')}</FormLabel>
+
+            <FormInputGroup
+              type={inputTypes.SELECT}
+              name="captionMatchMode"
+              values={captionMatchModeOptions}
+              helpText={translate('CaptionMatchModeHelpText')}
+              onChange={handleInputChange}
+              {...settings.captionMatchMode}
             />
           </FormGroup>
 

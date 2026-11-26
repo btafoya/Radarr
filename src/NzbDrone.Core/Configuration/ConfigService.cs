@@ -197,6 +197,13 @@ namespace NzbDrone.Core.Configuration
             set { SetValue("CaptionLanguage", value); }
         }
 
+        public CaptionMatchMode CaptionMatchMode
+        {
+            get { return GetValueEnum("CaptionMatchMode", CaptionMatchMode.RejectUnmatched); }
+
+            set { SetValue("CaptionMatchMode", value); }
+        }
+
         public string OpenSubtitlesApiKey
         {
             get { return GetValue("OpenSubtitlesApiKey", ""); }

@@ -21,6 +21,7 @@ public enum ImportRejectionReason
     MovieNotFoundInRelease,
     Sample,
     SampleIndeterminate,
+    CaptionNameMismatch,
     Unpacking,
     MultiPartMovie,
     NotQualityUpgrade,

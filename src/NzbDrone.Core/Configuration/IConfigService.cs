@@ -61,6 +61,10 @@ namespace NzbDrone.Core.Configuration
         bool AllowHardcodedSubs { get; set; }
         string WhitelistedHardcodedSubs { get; set; }
 
+        bool RequireCaptions { get; set; }
+        string CaptionLanguage { get; set; }
+        string OpenSubtitlesApiKey { get; set; }
+
         string ListSyncLevel { get; set; }
 
         // Metadata Provider

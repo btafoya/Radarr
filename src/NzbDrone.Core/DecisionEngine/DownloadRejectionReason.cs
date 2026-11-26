@@ -34,6 +34,7 @@ public enum DownloadRejectionReason
     CustomFormatMinimumScore,
     MinimumFreeSpace,
     HardcodeSubtitles,
+    NoCaptionsAvailable,
     WantedLanguage,
     MaximumSizeExceeded,
     MinimumAge,

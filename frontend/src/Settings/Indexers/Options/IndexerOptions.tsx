@@ -201,6 +201,42 @@ function IndexerOptions({
               {...settings.allowHardcodedSubs}
             />
           </FormGroup>
+
+          <FormGroup advancedSettings={showAdvancedSettings} isAdvanced={true}>
+            <FormLabel>{translate('RequireCaptions')}</FormLabel>
+
+            <FormInputGroup
+              type={inputTypes.CHECK}
+              name="requireCaptions"
+              helpText={translate('RequireCaptionsHelpText')}
+              onChange={handleInputChange}
+              {...settings.requireCaptions}
+            />
+          </FormGroup>
+
+          <FormGroup advancedSettings={showAdvancedSettings} isAdvanced={true}>
+            <FormLabel>{translate('CaptionLanguage')}</FormLabel>
+
+            <FormInputGroup
+              type={inputTypes.TEXT}
+              name="captionLanguage"
+              helpText={translate('CaptionLanguageHelpText')}
+              onChange={handleInputChange}
+              {...settings.captionLanguage}
+            />
+          </FormGroup>
+
+          <FormGroup advancedSettings={showAdvancedSettings} isAdvanced={true}>
+            <FormLabel>{translate('OpenSubtitlesApiKey')}</FormLabel>
+
+            <FormInputGroup
+              type={inputTypes.PASSWORD}
+              name="openSubtitlesApiKey"
+              helpText={translate('OpenSubtitlesApiKeyHelpText')}
+              onChange={handleInputChange}
+              {...settings.openSubtitlesApiKey}
+            />
+          </FormGroup>
         </Form>
       ) : null}
     </FieldSet>

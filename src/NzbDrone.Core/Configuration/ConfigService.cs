@@ -183,6 +183,27 @@ namespace NzbDrone.Core.Configuration
             set { SetValue("WhitelistedHardcodedSubs", value); }
         }
 
+        public bool RequireCaptions
+        {
+            get { return GetValueBoolean("RequireCaptions", false); }
+
+            set { SetValue("RequireCaptions", value); }
+        }
+
+        public string CaptionLanguage
+        {
+            get { return GetValue("CaptionLanguage", "en"); }
+
+            set { SetValue("CaptionLanguage", value); }
+        }
+
+        public string OpenSubtitlesApiKey
+        {
+            get { return GetValue("OpenSubtitlesApiKey", ""); }
+
+            set { SetValue("OpenSubtitlesApiKey", value); }
+        }
+
         public bool AutoRedownloadFailed
         {
             get { return GetValueBoolean("AutoRedownloadFailed", true); }

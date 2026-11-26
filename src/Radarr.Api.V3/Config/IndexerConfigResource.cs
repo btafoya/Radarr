@@ -13,6 +13,9 @@ namespace Radarr.Api.V3.Config
         public int AvailabilityDelay { get; set; }
         public bool AllowHardcodedSubs { get; set; }
         public string WhitelistedHardcodedSubs { get; set; }
+        public bool RequireCaptions { get; set; }
+        public string CaptionLanguage { get; set; }
+        public string OpenSubtitlesApiKey { get; set; }
     }
 
     public static class IndexerConfigResourceMapper
@@ -29,6 +32,9 @@ namespace Radarr.Api.V3.Config
                 AvailabilityDelay = model.AvailabilityDelay,
                 AllowHardcodedSubs = model.AllowHardcodedSubs,
                 WhitelistedHardcodedSubs = model.WhitelistedHardcodedSubs,
+                RequireCaptions = model.RequireCaptions,
+                CaptionLanguage = model.CaptionLanguage,
+                OpenSubtitlesApiKey = model.OpenSubtitlesApiKey,
             };
         }
     }

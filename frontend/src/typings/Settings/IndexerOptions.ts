@@ -7,4 +7,7 @@ export default interface IndexerOptions {
   availabilityDelay: number;
   whitelistedHardcodedSubs: string[];
   allowHardcodedSubs: boolean;
+  requireCaptions: boolean;
+  captionLanguage: string;
+  openSubtitlesApiKey: string;
 }

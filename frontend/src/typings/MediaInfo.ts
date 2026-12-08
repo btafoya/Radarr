@@ -22,6 +22,8 @@ interface MediaInfo {
   subtitles: string;
   audioStreams: MediaAudioStream[];
   subtitleStreams: MediaSubtitleStream[];
+  closedCaptions: boolean;
+  hearingImpairedSubtitles: boolean;
 }
 
 interface MediaStream {

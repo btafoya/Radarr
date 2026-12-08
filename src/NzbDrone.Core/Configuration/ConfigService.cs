@@ -183,6 +183,13 @@ namespace NzbDrone.Core.Configuration
             set { SetValue("WhitelistedHardcodedSubs", value); }
         }
 
+        public string OpenSubtitlesApiKey
+        {
+            get { return GetValue("OpenSubtitlesApiKey", ""); }
+
+            set { SetValue("OpenSubtitlesApiKey", value); }
+        }
+
         public bool AutoRedownloadFailed
         {
             get { return GetValueBoolean("AutoRedownloadFailed", true); }

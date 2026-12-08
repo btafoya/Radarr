@@ -8,6 +8,7 @@ using NzbDrone.Core.Indexers;
 using NzbDrone.Core.Languages;
 using NzbDrone.Core.Parser.Model;
 using NzbDrone.Core.Qualities;
+using NzbDrone.Core.Subtitles;
 using Radarr.Api.V3.CustomFormats;
 using Radarr.Http.REST;
 
@@ -56,6 +57,10 @@ namespace Radarr.Api.V3.Indexers
         public int? Leechers { get; set; }
         public DownloadProtocol Protocol { get; set; }
         public dynamic IndexerFlags { get; set; }
+
+        // OpenSubtitles match for this release name; only set for interactive movie search
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public CaptionMatch Captions { get; set; }
 
         // Sent when queuing an unknown release
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]

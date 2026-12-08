@@ -14,6 +14,7 @@ function MediaInfo({
   audioLanguages,
   audioStreamCount,
   subtitles,
+  hearingImpairedSubtitles,
   ...props
 }: MediaInfoProps) {
   const getLanguageName = useLanguageName();
@@ -21,6 +22,16 @@ function MediaInfo({
   return (
     <DescriptionList>
       {getEntries(props).map(([key, value]) => {
+        if (key === 'closedCaptions') {
+          return (
+            <DescriptionListItem
+              key={key}
+              title={translate('ClosedCaptions')}
+              data={value ? translate('Yes') : translate('No')}
+            />
+          );
+        }
+
         if (!value) {
           return null;
         }

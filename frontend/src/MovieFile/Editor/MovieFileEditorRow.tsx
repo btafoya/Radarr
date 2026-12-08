@@ -1,5 +1,6 @@
 import React, { useCallback } from 'react';
 import Icon from 'Components/Icon';
+import Label from 'Components/Label';
 import IconButton from 'Components/Link/IconButton';
 import ConfirmModal from 'Components/Modal/ConfirmModal';
 import RelativeDateCell from 'Components/Table/Cells/RelativeDateCell';
@@ -193,6 +194,11 @@ function MovieFileEditorRow(props: MovieFileRowProps) {
           return (
             <TableRowCell key={name} className={styles.subtitles}>
               <MediaInfo type="subtitles" movieFileId={id} />
+
+              {mediaInfo?.closedCaptions ||
+              mediaInfo?.hearingImpairedSubtitles ? (
+                <Label title={translate('ClosedCaptions')}>CC</Label>
+              ) : null}
             </TableRowCell>
           );
         }

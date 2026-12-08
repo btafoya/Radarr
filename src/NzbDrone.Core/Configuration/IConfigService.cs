@@ -63,6 +63,9 @@ namespace NzbDrone.Core.Configuration
 
         string ListSyncLevel { get; set; }
 
+        // Captions
+        string OpenSubtitlesApiKey { get; set; }
+
         // Metadata Provider
         TMDbCountryCode CertificationCountry { get; set; }
 

@@ -76,6 +76,10 @@ export interface ImportListAppState
   isTestingAll: boolean;
 }
 
+export interface CaptionsOptionsAppState
+  extends AppSectionItemState<{ openSubtitlesApiKey: string }>,
+    AppSectionSaveState {}
+
 export interface IndexerOptionsAppState
   extends AppSectionItemState<IndexerOptions>,
     AppSectionSaveState {}
@@ -127,6 +131,7 @@ interface SettingsAppState {
   advancedSettings: boolean;
   autoTaggings: AutoTaggingAppState;
   autoTaggingSpecifications: AutoTaggingSpecificationAppState;
+  captionsOptions: CaptionsOptionsAppState;
   customFormats: CustomFormatAppState;
   delayProfiles: DelayProfileAppState;
   downloadClients: DownloadClientAppState;

@@ -25,12 +25,21 @@ interface Release {
   indexerFlags: string[];
   rejections: string[];
   history?: ReleaseHistory;
+  captions?: ReleaseCaptions;
   movieRequested: boolean;
   downloadAllowed: boolean;
 
   isGrabbing?: boolean;
   isGrabbed?: boolean;
   grabError?: string;
+}
+
+export interface ReleaseCaptions {
+  match: 'exact' | 'close' | 'group' | 'none';
+  subtitle?: string;
+  hearingImpaired: boolean;
+  downloadCount: number;
+  available: number;
 }
 
 export interface ReleaseHistory {

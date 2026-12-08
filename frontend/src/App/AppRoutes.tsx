@@ -12,6 +12,7 @@ import Switch from 'Components/Router/Switch';
 import DiscoverMovieConnector from 'DiscoverMovie/DiscoverMovieConnector';
 import MovieDetailsPage from 'Movie/Details/MovieDetailsPage';
 import MovieIndex from 'Movie/Index/MovieIndex';
+import CaptionsSettings from 'Settings/Captions/CaptionsSettings';
 import CustomFormatSettingsPage from 'Settings/CustomFormats/CustomFormatSettingsPage';
 import DownloadClientSettingsConnector from 'Settings/DownloadClients/DownloadClientSettingsConnector';
 import GeneralSettings from 'Settings/General/GeneralSettings';
@@ -122,6 +123,8 @@ function AppRoutes() {
       <Route path="/settings/connect" component={NotificationSettings} />
 
       <Route path="/settings/metadata" component={MetadataSettings} />
+
+      <Route path="/settings/captions" component={CaptionsSettings} />
 
       <Route path="/settings/tags" component={TagSettings} />
 

@@ -154,6 +154,10 @@ const LINKS: SidebarItem[] = [
         to: '/settings/metadata',
       },
       {
+        title: () => translate('Captions'),
+        to: '/settings/captions',
+      },
+      {
         title: () => translate('Tags'),
         to: '/settings/tags',
       },

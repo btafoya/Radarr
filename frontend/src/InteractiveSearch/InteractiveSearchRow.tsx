@@ -23,6 +23,7 @@ import translate from 'Utilities/String/translate';
 import InteractiveSearchPayload from './InteractiveSearchPayload';
 import OverrideMatchModal from './OverrideMatch/OverrideMatchModal';
 import Peers from './Peers';
+import ReleaseCaptions from './ReleaseCaptions';
 import styles from './InteractiveSearchRow.css';
 
 function getDownloadIcon(
@@ -91,6 +92,7 @@ function InteractiveSearchRow(props: InteractiveSearchRowProps) {
     leechers,
     quality,
     history,
+    captions,
     languages,
     customFormatScore,
     customFormats,
@@ -250,6 +252,10 @@ function InteractiveSearchRow(props: InteractiveSearchRowProps) {
 
       <TableRowCell className={styles.quality}>
         <MovieQuality quality={quality} showRevision={true} />
+      </TableRowCell>
+
+      <TableRowCell className={styles.quality}>
+        <ReleaseCaptions captions={captions} />
       </TableRowCell>
 
       <TableRowCell className={styles.customFormatScore}>

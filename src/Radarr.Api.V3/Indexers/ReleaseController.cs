@@ -20,6 +20,7 @@ using NzbDrone.Core.Movies;
 using NzbDrone.Core.Parser;
 using NzbDrone.Core.Parser.Model;
 using NzbDrone.Core.Profiles.Qualities;
+using NzbDrone.Core.Subtitles;
 using NzbDrone.Core.Validation;
 using Radarr.Http;
 using HttpStatusCode = System.Net.HttpStatusCode;
@@ -36,6 +37,7 @@ namespace Radarr.Api.V3.Indexers
         private readonly IDownloadService _downloadService;
         private readonly IMovieService _movieService;
         private readonly IHistoryService _historyService;
+        private readonly ICaptionLookupService _captionLookupService;
         private readonly Logger _logger;
 
         private readonly ICached<RemoteMovie> _remoteMovieCache;
@@ -47,6 +49,7 @@ namespace Radarr.Api.V3.Indexers
                              IDownloadService downloadService,
                              IMovieService movieService,
                              IHistoryService historyService,
+                             ICaptionLookupService captionLookupService,
                              ICacheManager cacheManager,
                              IQualityProfileService qualityProfileService,
                              Logger logger)
@@ -59,6 +62,7 @@ namespace Radarr.Api.V3.Indexers
             _downloadService = downloadService;
             _movieService = movieService;
             _historyService = historyService;
+            _captionLookupService = captionLookupService;
             _logger = logger;
 
             PostValidator.RuleFor(s => s.IndexerId).ValidId();
@@ -151,8 +155,11 @@ namespace Radarr.Api.V3.Indexers
                 var decisions = await _releaseSearchService.MovieSearch(movieId, true, true);
                 var prioritizedDecisions = _prioritizeDownloadDecision.PrioritizeDecisionsForMovies(decisions);
                 var history = _historyService.FindByMovieId(movieId);
+                var releases = MapDecisions(prioritizedDecisions, history);
 
-                return MapDecisions(prioritizedDecisions, history);
+                AddCaptions(movieId, releases);
+
+                return releases;
             }
             catch (SearchFailedException ex)
             {
@@ -180,6 +187,24 @@ namespace Radarr.Api.V3.Indexers
             _remoteMovieCache.Set(GetCacheKey(resource), decision.RemoteMovie, TimeSpan.FromMinutes(30));
 
             return resource;
+        }
+
+        private void AddCaptions(int movieId, List<ReleaseResource> releases)
+        {
+            var movie = _movieService.GetMovie(movieId);
+
+            // ponytail: English only; add a language setting if another language is wanted
+            var subtitles = _captionLookupService.GetSubtitles(movie.TmdbId, movie.ImdbId, "en");
+
+            if (subtitles == null)
+            {
+                return;
+            }
+
+            foreach (var release in releases)
+            {
+                release.Captions = CaptionMatcher.Match(release.Title, subtitles);
+            }
         }
 
         private string GetCacheKey(ReleaseResource resource)

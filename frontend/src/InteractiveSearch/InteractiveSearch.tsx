@@ -83,6 +83,12 @@ const columns: Column[] = [
     isVisible: true,
   },
   {
+    name: 'captions',
+    label: () => translate('Captions'),
+    isSortable: false,
+    isVisible: true,
+  },
+  {
     name: 'customFormatScore',
     label: React.createElement(Icon, {
       name: icons.SCORE,
